@@ -1,14 +1,15 @@
 <?php
 define("_BASEDIR", "../");
-define("_CATCHARSET", "utf-8");
+if(!defined("_CHARSET")) define ("_CHARSET", "utf-8");
 
 include("../config.php");
+include("../includes/dbfunctions.php");
  
 
 list($tableprefix, $lang) = dbrow(dbquery("SELECT tableprefix, language FROM ".$settingsprefix."fanfiction_settings WHERE sitekey = '$sitekey'"));
 define("TABLEPREFIX", $tableprefix);
  
-header("Content-Type: text/javascript; charset="._CATCHARSET,true);
+header("Content-Type: text/javascript; charset="._CHARSET,true);
 include("../includes/queries.php");
 
 $catid = isset($_GET['catid']) && preg_match("/^[0-9]+$/", $_GET['catid']) ? $_GET['catid'] : -1;
